@@ -1,5 +1,3 @@
-# aplus/urls.py
-
 from django.contrib import admin
 from django.urls import path, include, re_path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
@@ -12,7 +10,6 @@ from drf_yasg import openapi
 # Custom views
 from authenticate.views import (
     UserProfileView, 
-    RegisterView, 
     ConfirmEmailView, 
     PasswordResetView, 
     PasswordResetConfirmView,
@@ -21,7 +18,7 @@ from authenticate.views import (
 
 schema_view = get_schema_view(
    openapi.Info(
-      title="Aplus API",
+      title="Aplus.tj",
       default_version='v1',
       description="API endpoints бо JWT аутентификатсия, Email ва Google OAuth",
       terms_of_service="https://www.google.com/policies/terms/",
@@ -37,7 +34,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 
     # Auth endpoints
-    path("api/auth/register/", RegisterView.as_view(), name="register"),
     path("api/auth/confirm-email/<str:key>/", ConfirmEmailView.as_view(), name="confirm_email"),
     path("api/auth/login/", TokenObtainPairView.as_view(), name="login"),
     path("api/auth/refresh/", TokenRefreshView.as_view(), name="refresh"),
