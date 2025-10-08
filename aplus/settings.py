@@ -31,6 +31,13 @@ INSTALLED_APPS = [
 
     # Local app
     'authenticate',
+    "instructions",
+    "feedbacks",
+    "quiz",
+    "students",
+
+
+
 
     #   'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
