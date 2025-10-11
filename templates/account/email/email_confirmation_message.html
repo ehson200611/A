@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Тасдиқи Почтаи Электронӣ - Aplus.tj</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            color: #4CAF50;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .greeting {
+            color: #2c3e50;
+            font-size: 26px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .welcome-box {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #4CAF50;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            margin: 25px 0;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            transform: translateY(-3px);
+        }
+        .steps {
+            margin: 30px 0;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #4CAF50;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            background: #4CAF50;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .benefit {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2196F3;
+        }
+        .benefit-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .warning {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #f44336;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .warning-icon {
+            color: #f44336;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #e0e0e0;
+            color: #666;
+            font-size: 14px;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 0 10px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .countdown {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid #ff9800;
+        }
+        .user-highlight {
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎓 Aplus.tj</div>
+            <div class="tagline">Платформаи таҳсили онлайн барои ояндаи дурахшон</div>
+        </div>
+
+        <div class="user-highlight">
+            Салом, {{ user.username }}! 🎉
+        </div>
+        
+        <div class="welcome-box">
+            <div class="icon">✨</div>
+            <h2 style="color: #2c3e50; margin: 0;">Хуш омадед ба Aplus.tj!</h2>
+            <p style="margin: 10px 0 0 0; color: #555;">Ташаккури бисёр барои бақайдгирӣ дар платформаи мо</p>
+        </div>
+
+        <div class="steps">
+            <h3 style="color: #2c3e50; text-align: center; margin-bottom: 20px;">Қадамҳои тасдиқи почта:</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Ба тугмаи "Тасдиқи почта" клик кунед</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Ба саҳифаи тасдиқ гузаред</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Ба ҳаёти таҳсилии худ оғоз кунед!</div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="{{ activate_url }}" class="btn">
+                ✅ Почтаи электрониро тасдиқ кунед
+            </a>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">
+                Ё ин робитро дар браузери худ копия кунед:<br>
+                <span style="color: #4CAF50; word-break: break-all;">{{ activate_url }}</span>
+            </p>
+        </div>
+
+        <div class="benefits">
+            <div class="benefit">
+                <div class="benefit-icon">📚</div>
+                <div>Дастрасӣ ба курсҳои гуногун</div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">👨‍🏫</div>
+                <div>Омӯзгорони бомаҳорат</div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">🎯</div>
+                <div>Маводҳои таҳсилии сатҳбаланд</div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">🏆</div>
+                <div>Шаҳодатнома пас аз хатми курс</div>
+            </div>
+        </div>
+
+        <div class="countdown">
+            <div class="warning-icon">⏰</div>
+            <strong>Эътибор диҳед:</strong> Ин паём танҳо барои 24 соат эътибор дорад.
+        </div>
+
+        <div class="warning">
+            <div class="warning-icon">⚠️</div>
+            <p><strong>Агар шумо ин дархостро накардедед, лутфан ин паёмро нодида гиред.</strong></p>
+            <p style="margin: 10px 0 0 0; font-size: 14px;">
+                Ин паём ба таври худкор фиристода шудааст, лутфан ба он посух надиҳед.
+            </p>
+        </div>
+
+        <div class="footer">
+            <div class="social-links">
+                <a href="#" class="social-link">🌐 Вебсайт</a>
+                <a href="#" class="social-link">📞 Телефон</a>
+                <a href="#" class="social-link">📧 Почта</a>
+            </div>
+            
+            <p style="margin: 5px 0; color: #888;">
+                Агар ба мушкиле дучор оед, бо дастгирии мо тамос гиред:
+            </p>
+            <p style="margin: 5px 0; color: #4CAF50; font-weight: bold;">
+                📧 nekruzifiruz4@gmail.com
+            </p>
+            
+            <p style="margin-top: 25px; color: #999; font-size: 12px;">
+                <strong>Бо эҳтироми бисёр,</strong><br>
+                <span style="color: #4CAF50; font-size: 16px;">Дастаи Aplus.tj</span><br>
+                © 2024 Aplus.tj - Ҳамаи ҳуқуқҳо ҳифз шудаанд.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

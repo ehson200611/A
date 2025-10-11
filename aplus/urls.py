@@ -1,3 +1,5 @@
+# dar urls.py - и асосӣ
+
 from django.contrib import admin
 from django.urls import path, include, re_path
 from rest_framework.routers import DefaultRouter
@@ -11,6 +13,7 @@ from drf_yasg import openapi
 # Custom views
 from authenticate.views import (
     UserProfileView, 
+    RegisterView,
     ConfirmEmailView, 
     PasswordResetView, 
     PasswordResetConfirmView,
@@ -53,6 +56,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 
     # Auth endpoints
+    path("api/auth/register/", RegisterView.as_view(), name="register"),
     path("api/auth/confirm-email/<str:key>/", ConfirmEmailView.as_view(), name="confirm_email"),
     path("api/auth/login/", TokenObtainPairView.as_view(), name="login"),
     path("api/auth/refresh/", TokenRefreshView.as_view(), name="refresh"),
@@ -64,6 +68,9 @@ urlpatterns = [
     # dj-rest-auth endpoints
     path('api/auth/', include('dj_rest_auth.urls')),
     path('api/auth/registration/', include('dj_rest_auth.registration.urls')),
+
+    # Allauth URLs барои Google OAuth
+    path('accounts/', include('allauth.urls')),
 
     # CRUD API apps
     path("api/", include(router.urls)),
